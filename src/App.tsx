@@ -12,13 +12,10 @@ import {
   Mail,
   Phone,
   MapPin,
-  User,
-  Smile,
-  Award,
-  Globe,
 } from "lucide-react";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 
 import portrait from "./assets/profile-placeholder.jpg";
 import projectTasks from "./assets/project-tasks.jpg";
@@ -85,10 +82,10 @@ const skills = [
 ];
 
 const stats = [
-  { icon: User, value: "10+", label: "Projects Completed" },
-  { icon: Smile, value: "10+", label: "Technologies Mastered" },
-  { icon: Award, value: "3+", label: "Years Experience" },
-  { icon: Globe, value: "100%", label: "Responsive & Accessible" },
+  { value: "10+", label: "Projects Completed" },
+  { value: "10+", label: "Technologies Mastered" },
+  { value: "3+", label: "Years Experience" },
+  { value: "100%", label: "Responsive & Accessible" },
 ];
 
 const process = [
@@ -442,7 +439,6 @@ function Stats() {
             key={stat.label}
             className="flex flex-col items-center text-center"
           >
-            <stat.icon className="h-6 w-6 text-primary" strokeWidth={1.5} />
             <p className="heading-serif mt-4 text-4xl">
               <Counter value={stat.value} />
             </p>
@@ -542,6 +538,12 @@ function Contact() {
               label: "Phone",
               value: "+963 949 630 046",
               href: "tel:+963949630046",
+            },
+            {
+              icon: WhatsAppIcon,
+              label: "WhatsApp",
+              value: "+963949630046",
+              href: "https://wa.me/963949630046",
             },
             { icon: MapPin, label: "Location", value: "As-Suwayda, Syria" },
           ].map((item) => (
