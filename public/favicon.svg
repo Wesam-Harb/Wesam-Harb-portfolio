@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Olive Green Background with slightly more rounded corners for the favicon -->
+  <rect width="120" height="120" rx="24" fill="#5A6650" />
+  
+  <!-- Monogram with a much thicker stroke (10) and wider spacing -->
+  <g 
+    fill="none" 
+    stroke="#F4F1EA" 
+    stroke-width="10" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+  >
+    <!-- Left Bracket: < -->
+    <path d="M 18 35 L 6 60 L 18 85" />
+    
+    <!-- Letter W -->
+    <path d="M 28 35 L 37 85 L 46 55 L 55 85 L 64 35" />
+    
+    <!-- Letter H -->
+    <path d="M 76 35 L 76 85 M 76 60 L 94 60 M 94 35 L 94 85" />
+    
+    <!-- Right Bracket: > -->
+    <path d="M 102 35 L 114 60 L 102 85" />
+  </g>
+</svg>
