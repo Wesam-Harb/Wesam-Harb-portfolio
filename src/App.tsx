@@ -200,8 +200,13 @@ interface AnimatedTextProps {
 const AnimatedText = ({ text }: AnimatedTextProps) => (
   <>
     {text.split("").map((char, index) => (
-      <motion.span key={index} variants={letterVariant}>
-        {char === " " ? "\u00A0" : char}
+      <motion.span
+        key={index}
+        variants={letterVariant}
+        // This preserves the space while allowing natural line breaks
+        className={char === " " ? "whitespace-pre" : ""}
+      >
+        {char === " " ? " " : char}
       </motion.span>
     ))}
   </>
@@ -222,7 +227,8 @@ function Hero() {
 
   return (
     <section id="home" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
+      {/* Adjusted base padding and gap for tiny screens, scaling up at sm: */}
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-10 py-12 sm:gap-12 sm:px-6 sm:py-16 md:grid-cols-2 md:py-16 overflow-x-hidden">
         <div>
           <motion.p
             initial={{ opacity: 0 }}
@@ -236,9 +242,9 @@ function Hero() {
             variants={typewriterContainer}
             initial="hidden"
             animate="visible"
-            className="heading-serif text-4xl leading-[1.15] md:text-[3.25rem] md:leading-[1.12]"
+            // Start at 2rem for tiny screens, step up to 4xl at sm:, then your original md: sizes
+            className="heading-serif text-3xl max-[350px]:text-2xl leading-tight sm:text-4xl sm:leading-[1.15] md:text-[3.25rem] md:leading-[1.12] break-words"
           >
-            {/* The AnimatedText helper handles the typing effect per line */}
             <span className="block">
               <AnimatedText text="I build digital" />
             </span>
@@ -256,7 +262,7 @@ function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.5, duration: 0.5 }} // Delayed to appear after typing finishes
+            transition={{ delay: 1.5, duration: 0.5 }}
             className="mt-7 max-w-md text-sm leading-relaxed text-muted-foreground"
           >
             I'm Wesam, a front-end developer crafting clean, user-centered
@@ -267,7 +273,7 @@ function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.8, duration: 0.5 }}
-            className="mt-9 flex flex-wrap gap-4"
+            className="relative min-w-0 w-full"
           >
             <a href="#work" className="btn-primary-sage">
               View My Work
@@ -277,7 +283,6 @@ function Hero() {
             </a>
           </motion.div>
         </div>
-
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
